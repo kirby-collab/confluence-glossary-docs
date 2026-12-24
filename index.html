@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Glossary &amp; Terminology Manager for Confluence</title>
+<meta name="description" content="Glossary &amp; Terminology Manager for Confluence: company glossary with definitions on every page. No browser extension. Runs on Atlassian.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Glossary &amp; Terminology Manager logo">Glossary &amp; Terminology Manager</a>
+    <nav>
+      <a href="index.html" class="active">Docs</a>
+      <a href="privacy.html">Privacy &amp; Security</a>
+      <a href="terms.html">Terms &amp; EULA</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <img src="logo.png" alt="App logo">
+  <div>
+    <h1>Glossary &amp; Terminology Manager for Confluence</h1>
+    <p class="tagline">Company glossary with definitions on every page. No browser extension. Runs on Atlassian.</p>
+    <div class="badges"><span class="badge">No browser extension</span><span class="badge">Runs on Atlassian</span><span class="badge">CSV import &amp; export</span></div>
+  </div>
+</section>
+
+<h2>Overview</h2>
+<p>Glossary &amp; Terminology Manager gives your organization one curated list of terms, acronyms, and aliases, and puts those definitions where people are already reading: on the Confluence page itself. Readers open <strong>Glossary terms</strong> under any Confluence page title and see the definitions for the terms used on that page. It works in Chrome, Firefox, Safari, and Edge without a browser extension, and it runs entirely on Atlassian infrastructure.</p>
+<div class="cards">
+  <div class="card"><h3>For readers</h3>
+    <ul>
+      <li>Open <strong>Glossary terms</strong> in the page byline to see every glossary term used on the page, with its definition, acronym, aliases, owner, and tags.</li>
+      <li>Whole-word, case-insensitive matching: &ldquo;API Gateway&rdquo; is matched as one term, and &ldquo;CAT&rdquo; does not match inside &ldquo;category&rdquo;.</li>
+      <li>Each term shows how many times it appears on the page.</li>
+      <li>Search any term in the glossary with the built-in lookup box.</li>
+    </ul></div>
+  <div class="card"><h3>For glossary owners</h3>
+    <ul>
+      <li>Manage terms from <strong>Apps &rarr; Glossary</strong>: add, edit, and delete terms.</li>
+      <li>Find terms with full-text search, A&ndash;Z letter buttons, and tag filters.</li>
+      <li>Terms are unique by name (ignoring capitalization and extra spaces), so duplicates don&rsquo;t creep in.</li>
+    </ul></div>
+  <div class="card"><h3>Security &amp; privacy</h3>
+    <ul>
+      <li>Forge compute and Forge storage only; no external servers, no data egress.</li>
+      <li>Only two scopes: <code>read:page:confluence</code> and <code>storage:app</code>.</li>
+      <li>No tracking or analytics. Data residency follows your Confluence site.</li>
+    </ul></div>
+</div>
+
+<h2 id="quick-start">Quick Start</h2>
+
+<div class="step">
+<h3>1. Open the glossary</h3>
+<p>In Confluence, click <strong>Apps &rarr; Glossary</strong> in the sidebar. The <strong>Directory</strong> tab lists all terms; the <strong>Add term</strong> form lets you add a term with its definition, acronym, aliases, tags, owner, and optional space key.</p>
+</div>
+
+<div class="step">
+<h3>2. Import or export CSV</h3>
+<p>Open the <strong>Import / Export</strong> tab. Upload or paste an RFC-4180 CSV exported from Excel or Google Sheets (quoted commas and embedded newlines are supported), then click <strong>Preview import</strong>. The preview shows valid rows, duplicates, and errors with the reason for each error. Choose <strong>Skip duplicates</strong> or <strong>Overwrite duplicates</strong>, then click <strong>Import valid rows</strong>. You can download a CSV template, and export the whole glossary to CSV at any time.</p>
+<p>CSV columns:</p>
+<pre><code>term,acronym,definition,aliases,tags,owner,spaceKey</code></pre>
+<p>Separate multiple aliases or tags with <code>|</code>. Example:</p>
+<pre><code>term,acronym,definition,aliases,tags,owner,spaceKey
+API Gateway,APIGW,The entry point that routes client requests to backend services.,gateway|edge gateway,platform|engineering,Platform team,
+API,,Application Programming Interface used by services to communicate.,,platform|engineering,Platform team,
+Service Level Objective,SLO,"A target reliability goal for a service, such as 99.9% availability.",service level objective,sre|operations,SRE,
+CAT,,Customer Acceptance Testing before a production release.,,qa|release,QA team,</code></pre>
+</div>
+
+<div class="step">
+<h3>3. See terms on a page (zero-extension Page Byline)</h3>
+<p>On any published Confluence page, click <strong>Glossary terms</strong> under the page title. A panel lists the glossary terms used on that page with their definitions and a compact count of how many times each appears. Nothing is installed in the browser, and the page is read as the current user, so Confluence page permissions still apply.</p>
+<p>Try it with a page containing: <em>The API Gateway sits in front of the API. This category is unrelated to CAT.</em> The panel shows API Gateway, API, and CAT, and does not match &ldquo;category&rdquo;.</p>
+</div>
+
+<div class="step">
+<h3>4. Insert the <code>/Glossary</code> macro</h3>
+<p>While editing a page, type <code>/Glossary</code> and choose <strong>Glossary</strong>. In the macro settings, enter a <strong>Term name</strong> to show a single term definition card, or change <strong>Display</strong> to show a directory table filtered by tag and starting letter. Publish the page to see the result.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Do readers need to install a browser extension?</h3>
+<p>No. Definitions appear in the native page byline and in the Glossary macro.</p>
+<h3>Does the app send data outside Atlassian?</h3>
+<p>No. It runs entirely on Atlassian Forge, with no external servers, third-party APIs, analytics, or data egress. See the <a href="privacy.html">Privacy &amp; Security</a> statement.</p>
+<h3>What happens to data when the app is uninstalled?</h3>
+<p>You can export all terms to CSV before uninstalling. Atlassian soft-deletes the app&rsquo;s stored data on uninstall, keeps it for its documented recovery window, and then permanently deletes it.</p>
+
+<h2 id="support">Support</h2>
+<p>Questions, bug reports, or feature requests: email <a href="mailto:kirby@nexttouch.net">kirby@nexttouch.net</a>. We aim to respond within two business days.</p>
+<p class="note">Legal: <a href="privacy.html">Privacy Policy &amp; Security / Data Residency Statement</a> · <a href="terms.html">Terms of Service / EULA</a></p>
+</main>
+<footer>
+  <div class="inner">
+    <span>&copy; 2026 Kirby Guidry · Glossary &amp; Terminology Manager for Confluence</span>
+    <span><a href="index.html">Docs</a> · <a href="privacy.html">Privacy &amp; Security</a> · <a href="terms.html">Terms &amp; EULA</a> · <a href="mailto:kirby@nexttouch.net">Support</a></span>
+  </div>
+</footer>
+</body>
+</html>
